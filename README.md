@@ -1,0 +1,1 @@
+This is a basic Python calculator going over 12 functions, with them being: Addition, Subtraction, Division, Multiplication, Powers, Square Roots, Floor Division, Modulus, Factorial, Percentage, Averages, Even/Odd Checker.
