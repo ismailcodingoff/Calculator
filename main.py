@@ -2,81 +2,93 @@ import math
 import random
 
 print("Welcome to the Calculator!")
-print("Your options are: Addition (A), Subtraction (S), Multiplication (M), Division (D)")
-option = input("What do you want to do, if you want more math functions please go to page 2!(2)")
+print("Your options are: Addition (A), Subtraction (S), Multiplication (M), Division (D), Page 2 (2)")
+
+option = input("What do you want to do? ")
+
 if option == "A":
-        num1 = int(input("Enter first number: "))
-        num2 = int(input("Enter second number: "))
-        finResult = num1 + num2
-        print(finResult)
+    num1 = int(input("Enter first number: "))
+    num2 = int(input("Enter second number: "))
+    print(num1 + num2)
+
 elif option == "S":
-        num1 = int(input("Enter first number: "))
-        num2 = int(input("Enter second number: "))
-        finResult = num1 - num2
-        print(finResult)
+    num1 = int(input("Enter first number: "))
+    num2 = int(input("Enter second number: "))
+    print(num1 - num2)
+
 elif option == "M":
-        num1 = int(input("Enter first number: "))
-        num2 = int(input("Enter second number: "))
-        finResult = num1 * num2
-        print(finResult)
+    num1 = int(input("Enter first number: "))
+    num2 = int(input("Enter second number: "))
+    print(num1 * num2)
+
 elif option == "D":
+    num1 = int(input("Enter first number: "))
+    num2 = int(input("Enter second number: "))
+    if num2 == 0:
+        print("Cannot divide by zero")
+    else:
+        print(num1 / num2)
+
+elif option == "2":
+    print("Page 2: Powers (P), Square Roots (SR), Modulus (M), Floor Division (FD), Page 3 (3)")
+    options2 = input("Select an option: ")
+
+    if options2 == "P":
+        num1 = int(input("Base: "))
+        num2 = int(input("Power: "))
+        print(num1 ** num2)
+
+    elif options2 == "SR":
+        num1 = int(input("Enter number: "))
+        print(math.sqrt(num1))
+
+    elif options2 == "M":
         num1 = int(input("Enter first number: "))
         num2 = int(input("Enter second number: "))
-        finResult = num1 / num2
-        print(finResult)
-elif option == "2":
-        print("Your options for page 2 are: Powers (P), Square Roots (SR), Modulus(M), Floor Division(FD)")
-        options2 = input("What option would you like to select? for page 3 enter 3")
-        if options2 == "P":
-                num1 = int(input("Enter first number: "))
-                num2 = int(input("Enter second number: "))
-                finResult = num1 ** num2
-                print(finResult)
-        elif options2 == "SR":
-                num1 = int(input("Enter a number: "))
-                finResult = math.sqrt(num1)
-                print(finResult)
-        elif options2 == "M":
-                num1 = int(input("Enter first number: "))
-                num2 = int(input("Enter second number: "))
-                finResult = num1  % num2
-                print(finResult)
-        elif options2 == "FD":
-                num1 = int(input("Enter first number: "))
-                num2 = int(input("Enter second number: "))
-                finResult = num1 // num2
-                print(finResult)
-        elif options2 == "3":
-                print("Your options for page 3 are: Factorial(F), Percentage(P), Average(A), Even/Odd Checker(EOC)")
-                options3 = input("What option would you like to select?")
-                if options3 == "P":
-                        num1 = int(input("Enter first number (percentage): "))
-                        num2 = int(input("Enter second number: "))
-                        pCalc = num1 / 100
-                        finResult = num2 * pCalc
-                        print(finResult)
-                if options3 == "A":
-                        num1 = int(input("Enter how many numbers you would like to add: "))
-                        x = 0
-                        num2 = 0
-                        for i in range(0, num1):
-                                num2 = int(input("Enter another number: "))
-                                x = num2 + x
-                        finResult = x / num1
-                        print(finResult)
-                if options3 == "EOC":
-                        num1 = int(input("Enter your number: "))
-                        if num1 % 2 == 0:
-                                print("this number is even.")
-                        elif num1 % 2 != 0:
-                                print("This number is odd.")
-                elif options3 == "F":
-                        num1 = int(input("Enter your number: "))
-                        finResult = math.factorial(num1)
-                        print(finResult)
-                
+        print(num1 % num2)
+
+    elif options2 == "FD":
+        num1 = int(input("Enter first number: "))
+        num2 = int(input("Enter second number: "))
+        print(num1 // num2)
+
+    elif options2 == "3":
+        print("Page 3: Factorial (F), Percentage (P), Average (A), Even/Odd (EOC)")
+        options3 = input("Select an option: ")
+
+        if options3 == "F":
+            num1 = int(input("Enter number: "))
+            print(math.factorial(num1))
+
+        elif options3 == "P":
+            num1 = int(input("Enter percentage: "))
+            num2 = int(input("Enter number: "))
+            print((num1 / 100) * num2)
+
+        elif options3 == "A":
+            num1 = int(input("How many numbers? "))
+            total = 0
+
+            for i in range(num1):
+                num2 = int(input("Enter number: "))
+                total += num2
+
+            print(total / num1)
+
+        elif options3 == "EOC":
+            num1 = int(input("Enter number: "))
+
+            if num1 % 2 == 0:
+                print("Even")
+            else:
+                print("Odd")
+
+        else:
+            print("Invalid option on Page 3")
+
+    else:
+        print("Invalid option on Page 2")
 
 
-
-
-
+else:
+    print("Invalid option on Page 1")
